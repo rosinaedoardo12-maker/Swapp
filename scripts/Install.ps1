@@ -157,12 +157,13 @@ if($backup){
 
 $exe=Join-Path $Destination 'Swapp.exe'
 if($CreateShortcuts -and !$NoShortcuts){
-    & $exe --install-shortcuts
-    if($LASTEXITCODE -ne 0){throw 'Creazione collegamenti Desktop e Menu Start non riuscita.'}
+    # Swapp.exe e' un'app a finestre: con '&' PowerShell non la aspetta e $LASTEXITCODE non e' affidabile.
+    $step=Start-Process -FilePath $exe -ArgumentList '--install-shortcuts' -Wait -PassThru
+    if($step.ExitCode -ne 0){throw 'Creazione collegamenti Desktop e Menu Start non riuscita.'}
 }
 if($EnableStartup -and !$NoStartup){
-    & $exe --enable-startup
-    if($LASTEXITCODE -ne 0){throw 'Abilitazione avvio con Windows non riuscita.'}
+    $step=Start-Process -FilePath $exe -ArgumentList '--enable-startup' -Wait -PassThru
+    if($step.ExitCode -ne 0){throw 'Abilitazione avvio con Windows non riuscita.'}
 }
 
 Write-Host ''
