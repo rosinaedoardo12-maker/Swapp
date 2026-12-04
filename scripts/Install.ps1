@@ -91,6 +91,8 @@ foreach($name in @('Swapp.exe','Swapp.dll','Swapp.runtimeconfig.json','Swapp.dep
     }
 }
 
+# Il pacchetto self-contained porta con se .NET (coreclr.dll): il runtime di sistema serve solo per le build leggere.
+if(!(Test-Path -LiteralPath (Join-Path $Source 'coreclr.dll') -PathType Leaf)){
 $runtime=@(& dotnet --list-runtimes 2>$null)
 if($LASTEXITCODE -ne 0 -or !($runtime -match '^Microsoft\.WindowsDesktop\.App 10\.')){
     throw 'Installa prima Microsoft .NET 10 Windows Desktop Runtime x64 (https://dotnet.microsoft.com/download/dotnet/10.0).'
@@ -98,6 +100,7 @@ if($LASTEXITCODE -ne 0 -or !($runtime -match '^Microsoft\.WindowsDesktop\.App 10
 $newest=@($runtime | ForEach-Object { if($_ -match '^Microsoft\.WindowsDesktop\.App (10\.\d+\.\d+) '){[version]$matches[1]} } | Sort-Object)[-1]
 if($newest -and $newest -lt [version]'10.0.15'){
     Write-Warning ('.NET ' + $newest + ' non ha gli ultimi aggiornamenti di sicurezza: installa la versione piu'' recente da https://dotnet.microsoft.com/download/dotnet/10.0')
+}
 }
 
 $running=@(Get-Process Swapp -ErrorAction SilentlyContinue)

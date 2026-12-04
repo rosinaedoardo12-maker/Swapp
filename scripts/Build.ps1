@@ -1,4 +1,4 @@
-param([switch]$DocumentEngine,[string]$PandocArchive,[string]$Output)
+param([switch]$DocumentEngine,[string]$PandocArchive,[string]$Output,[switch]$SelfContained)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $project=Join-Path $root 'src\Swapp\Swapp.csproj'
@@ -33,7 +33,7 @@ Push-Location $root
 try{
     & dotnet restore $project --configfile (Join-Path $root 'NuGet.Config') --locked-mode -r win-x64
     if($LASTEXITCODE -ne 0){throw 'Restore failed.'}
-    & dotnet publish $project -c Release -r win-x64 --self-contained false --no-restore -o $output
+    & dotnet publish $project -c Release -r win-x64 --self-contained $(if($SelfContained){'true'}else{'false'}) --no-restore -o $output
     if($LASTEXITCODE -ne 0){throw 'Publish failed. Exit Swapp before rebuilding app/.'}
     $pandoc=Get-ChildItem -Path (Join-Path $root 'tools\pandoc') -Filter pandoc.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
     if($DocumentEngine -and $pandoc){

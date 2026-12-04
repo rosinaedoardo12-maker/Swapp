@@ -3,11 +3,11 @@ Swapp for Windows x64
 Swapp v1.0.3 is licensed under GNU GPLv3 (GPL-3.0-only).
 See payload/LICENSE and the component notices in payload/licenses.
 
-1. Install Microsoft .NET 10 Windows Desktop Runtime x64:
-   https://dotnet.microsoft.com/download/dotnet/10.0
-2. Extract the whole ZIP to a folder. Exit Swapp if it is running.
-3. Double-click Installa-Swapp.cmd (or right-click Install.ps1 -> Run with PowerShell). Do not run it inside the ZIP viewer.
-4. Start Swapp from its Desktop or Start Menu shortcut.
+1. Extract the whole ZIP to a folder. Exit Swapp if it is running.
+2. Double-click Installa-Swapp.cmd (or right-click Install.ps1 -> Run with PowerShell). Do not run it inside the ZIP viewer.
+3. Start Swapp from its Desktop or Start Menu shortcut.
+
+Nothing else to install: this package already includes .NET.
 
 Swapp installs for your user in %LOCALAPPDATA%\Programs\Swapp.
 The installer creates shortcuts and enables startup with Windows by default.

@@ -15,9 +15,10 @@
 
 ## Install
 
-Swapp is not yet published as a ready-to-run package. Build it from source (below) and run `scripts/Package.ps1` to produce an installable ZIP, or run the build output directly.
+1. On GitHub press **Code → Download ZIP** and extract the whole archive.
+2. Double-click **`Installa-Swapp.cmd`** in the extracted folder.
 
-Requirements: Windows 10 or 11 x64 and the [.NET 10 Windows Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0).
+The installer builds Swapp and installs it for your user, with Desktop and Start Menu shortcuts and startup with Windows. It needs the free [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and offers to install it for you with `winget` if it is missing. No administrator rights are needed. Requires Windows 10 or 11 x64.
 
 ## What you can do
 

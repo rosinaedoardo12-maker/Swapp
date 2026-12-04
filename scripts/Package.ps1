@@ -1,4 +1,4 @@
-param([string]$OutputRoot, [string]$PdfiumArchive)
+param([string]$OutputRoot, [string]$PdfiumArchive, [switch]$FrameworkDependent)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 if (!$OutputRoot) { $OutputRoot = Join-Path $root 'dist' }
@@ -9,11 +9,13 @@ $stage = Join-Path $OutputRoot ($name + '-release')
 if (Test-Path -LiteralPath $stage) { throw 'Cartella di staging gia esistente: scegli una nuova OutputRoot.' }
 
 $payload = Join-Path $stage 'payload'
-& (Join-Path $PSScriptRoot 'Build.ps1') -Output $payload
+# Di default il pacchetto include .NET (self-contained): l'utente non deve installare nulla.
+if ($FrameworkDependent) { & (Join-Path $PSScriptRoot 'Build.ps1') -Output $payload }
+else { & (Join-Path $PSScriptRoot 'Build.ps1') -Output $payload -SelfContained }
 if ($LASTEXITCODE -ne 0) { throw 'Build fallita.' }
 
-& dotnet (Join-Path $payload 'Swapp.dll') --test-input --evidence (Join-Path $OutputRoot 'package-tests')
-if ($LASTEXITCODE -ne 0) { throw 'Test InputTests falliti durante il packaging.' }
+$tests = Start-Process -FilePath (Join-Path $payload 'Swapp.exe') -ArgumentList @('--test-input','--evidence',(Join-Path $OutputRoot 'package-tests')) -Wait -PassThru
+if ($tests.ExitCode -ne 0) { throw 'Test InputTests falliti durante il packaging.' }
 
 $licenses = Join-Path $payload 'licenses'
 Copy-Item -LiteralPath (Join-Path $root 'licenses') -Destination $licenses -Recurse

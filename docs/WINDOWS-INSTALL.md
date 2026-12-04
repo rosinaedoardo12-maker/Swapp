@@ -12,7 +12,7 @@ The installer verifies the package, copies it to `%LOCALAPPDATA%\Programs\Swapp`
 
 ## From a source download
 
-GitHub's Download ZIP contains source code, not an installed application. Extract it first. Install the Microsoft .NET 10 SDK x64 from https://dotnet.microsoft.com/download/dotnet/10.0 (the SDK includes the runtime needed for local development).
+GitHub's Download ZIP contains source code, not an installed application. Extract it first, then double-click `Installa-Swapp.cmd`: it checks for the .NET 10 SDK (offering to install it with `winget`), builds Swapp and installs it. The manual steps below do the same thing. Install the Microsoft .NET 10 SDK x64 from https://dotnet.microsoft.com/download/dotnet/10.0 (the SDK includes the runtime needed for local development).
 
 Open PowerShell in the extracted repository:
 
