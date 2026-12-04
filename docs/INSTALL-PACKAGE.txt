@@ -1,0 +1,36 @@
+Swapp for Windows x64
+
+Swapp v1.0.3 is licensed under GNU GPLv3 (GPL-3.0-only).
+See payload/LICENSE and the component notices in payload/licenses.
+
+1. Install Microsoft .NET 10 Windows Desktop Runtime x64:
+   https://dotnet.microsoft.com/download/dotnet/10.0
+2. Extract the whole ZIP to a folder. Exit Swapp if it is running.
+3. Double-click Installa-Swapp.cmd (or right-click Install.ps1 -> Run with PowerShell). Do not run it inside the ZIP viewer.
+4. Start Swapp from its Desktop or Start Menu shortcut.
+
+Swapp installs for your user in %LOCALAPPDATA%\Programs\Swapp.
+The installer creates shortcuts and enables startup with Windows by default.
+Change startup from the tray menu. To opt out during installation, run
+Install.ps1 -NoStartup -NoShortcuts from PowerShell.
+
+The launcher uses a process-only PowerShell policy override for these local
+installation scripts. It does not change the computer's stored execution policy.
+This build is unsigned. Windows may ask you to confirm downloaded software.
+If Smart App Control blocks it, build Swapp from source instead (see the README).
+
+Optional document engine:
+Run Install-DocumentEngine.ps1 after installing Swapp, with Swapp closed.
+It downloads official Pandoc 3.12.1 directly from its publisher, verifies its
+SHA256 and preserves its license notices. Pandoc is not inside this ZIP.
+LibreOffice is a separate optional installation. Swapp prefers it for PDF layout:
+https://www.libreoffice.org/download/download-libreoffice/
+
+Images, PDF, spreadsheets, data and archives do not need Pandoc or LibreOffice.
+See the repository's format table for what needs each optional component.
+
+Source, documentation and issue reports:
+https://github.com/rosinaedoardo12-maker/Swapp
+
+No document is uploaded by Swapp's conversion engine. Runtime logs can contain
+document paths; review logs before sharing them.

@@ -1,0 +1,26 @@
+name: Windows build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Locked restore
+        run: dotnet restore src/Swapp/Swapp.csproj --locked-mode -r win-x64
+      - name: Source and history privacy patterns
+        shell: pwsh
+        run: ./scripts/Audit-Repository.ps1
+      - name: Build
+        run: dotnet build src/Swapp/Swapp.csproj -c Release --no-restore
+      - name: Input, policy and audio checks
+        run: dotnet src/Swapp/bin/Release/net10.0-windows/Swapp.dll --test-input --evidence evidence/ci
+# Full conversion tests also require Pandoc and LibreOffice.
+# CI does not install them, configure startup, or publish binaries.
